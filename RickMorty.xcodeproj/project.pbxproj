@@ -39,9 +39,22 @@
 		E66357E12EAD5AD500078CAC /* RickMorty Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "RickMorty Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		E60218252EBAE76400716706 /* Exceptions for "RickMorty Watch App" folder in "RickMorty Watch App" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"RickMorty-Watch-App-Info.plist",
+			);
+			target = E66357E02EAD5AD500078CAC /* RickMorty Watch App */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		E66357E52EAD5AD500078CAC /* RickMorty Watch App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				E60218252EBAE76400716706 /* Exceptions for "RickMorty Watch App" folder in "RickMorty Watch App" target */,
+			);
 			path = "RickMorty Watch App";
 			sourceTree = "<group>";
 		};
@@ -319,6 +332,7 @@
 				DEVELOPMENT_TEAM = GYYHW52CV9;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "RickMorty-Watch-App-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = RickMorty;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKWatchOnly = YES;
@@ -348,6 +362,7 @@
 				DEVELOPMENT_TEAM = GYYHW52CV9;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "RickMorty-Watch-App-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = RickMorty;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKWatchOnly = YES;
