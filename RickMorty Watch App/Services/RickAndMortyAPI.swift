@@ -2,8 +2,6 @@
 //  RickAndMortyAPI.swift
 //  RickMorty
 //
-//  Created by Weeraphot Bumbaugh on 10/25/25.
-//
 import Foundation
 
 enum APIError: Error, LocalizedError {
@@ -25,17 +23,14 @@ enum APIError: Error, LocalizedError {
 enum RickAndMortyAPI {
     static let baseURL = "https://rickandmortyapi.com/api"
 
-    // Disk JSON cache per endpoint+page
     static func cachedFetch<T: Decodable>(_ type: T.Type, endpoint: String, page: Int?) async throws -> T {
         var comps = URLComponents(string: baseURL + "/" + endpoint)
         if let page { comps?.queryItems = [URLQueryItem(name: "page", value: String(page))] }
         guard let url = comps?.url else { throw APIError.badURL }
 
-        // Simple cache key
         let key = "cache_\(endpoint)_\(page ?? 0).json"
         let cacheURL = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent(key)
 
-        // Use on-disk cache if present
         if let data = try? Data(contentsOf: cacheURL), let decoded = try? JSONDecoder().decode(T.self, from: data) {
             return decoded
         }

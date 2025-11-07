@@ -2,8 +2,6 @@
 //  Model.swift
 //  RickMorty
 //
-//  Created by Weeraphot Bumbaugh on 10/25/25.
-//
 import Foundation
 
 struct RMCharacter: Decodable, Identifiable, Hashable {

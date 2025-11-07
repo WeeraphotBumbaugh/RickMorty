@@ -2,8 +2,6 @@
 //  QuoteView.swift
 //  RickMorty
 //
-//  Created by Weeraphot Bumbaugh on 11/4/25.
-//
 import SwiftUI
 
 struct QuoteView: View {
@@ -11,16 +9,10 @@ struct QuoteView: View {
 
     var body: some View {
         VStack(spacing: 10) {
-            Text("Random Quote")
-                .font(.headline)
-            Text(quote.text)
-                .font(.footnote)
-                .multilineTextAlignment(.center)
-            Text("— \(quote.author)")
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-            Button("New Quote") { quote = QuotesProvider.random() }
-                .buttonStyle(.bordered)
+            Text("Random Quote").font(.headline)
+            Text(quote.text).font(.footnote).multilineTextAlignment(.center)
+            Text("— \(quote.author)").font(.caption2).foregroundStyle(.secondary)
+            Button("New Quote") { quote = QuotesProvider.random() }.buttonStyle(.bordered)
         }
         .padding(.horizontal, 8)
     }

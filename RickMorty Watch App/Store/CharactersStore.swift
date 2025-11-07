@@ -2,8 +2,6 @@
 //  CharactersStore.swift
 //  RickMorty
 //
-//  Created by Weeraphot Bumbaugh on 10/25/25.
-//
 import Foundation
 
 @MainActor

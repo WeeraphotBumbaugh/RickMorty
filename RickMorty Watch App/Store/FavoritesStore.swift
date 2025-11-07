@@ -2,8 +2,6 @@
 //  FavoritesStore.swift
 //  RickMorty
 //
-//  Created by Weeraphot Bumbaugh on 11/4/25.
-//
 import Foundation
 import SwiftUI
 

@@ -2,13 +2,12 @@
 //  CharacterDetailView.swift
 //  RickMorty
 //
-//  Created by Weeraphot Bumbaugh on 11/4/25.
-//
 import SwiftUI
 import WatchKit
 
 struct CharacterDetailView: View {
     @EnvironmentObject private var favorites: FavoritesStore
+    @EnvironmentObject private var media: MediaStore
     let character: RMCharacter
 
     var body: some View {
@@ -39,11 +38,18 @@ struct CharacterDetailView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-                Button(favorites.isFavoriteCharacter(character.id) ? "Unfavorite" : "Favorite") {
-                    favorites.toggleCharacter(character.id)
-                    WKInterfaceDevice.current().play(.success)
+                HStack {
+                    Button(favorites.isFavoriteCharacter(character.id) ? "Unfavorite" : "Favorite") {
+                        favorites.toggleCharacter(character.id)
+                        WKInterfaceDevice.current().play(.success)
+                    }
+                    .buttonStyle(.bordered)
+
+                    Button("Save Image") {
+                        Task { await media.saveImage(fromURL: character.image) }
+                    }
+                    .buttonStyle(.bordered)
                 }
-                .buttonStyle(.bordered)
             }
             .padding(.horizontal, 8)
         }
